@@ -18,7 +18,7 @@ OmniBank-Local est un backend financier conçu initialement pour le desktop, mai
 🔒 Optionnel : définissez OMNIBANK_PASSWORD pour protéger votre instance par mot de passe (recommandé si accessible depuis d'autres appareils sur votre réseau).
 
 [b]⚠️ DISCLAIMER:[/b] This application is provided "as-is". It is a personal project in active development and "100% vibe coded" for my own needs. Use at your own risk. / Cette application est fournie "telle quelle". C'est un projet personnel en développement actif, "100% vibe coded" pour mes propres besoins. À utiliser à vos risques et périls.</Overview>
-  <Category>Productivity:;Tools:Utilities;Network:Web</Category>
+  <Category>Productivity: Tools:Utilities Network:Web</Category>
   <WebUI>http://[IP]:[PORT:8434]</WebUI>
   <TemplateURL/>
   <Icon>https://raw.githubusercontent.com/Aschefr/OmniBank-Local/main/src-tauri/icons/128x128.png</Icon>
@@ -32,7 +32,41 @@ OmniBank-Local est un backend financier conçu initialement pour le desktop, mai
   <DonateText/>
   <DonateLink/>
   <Requires/>
-  <Description>Financial Backend / Gestionnaire financier local</Description>
+  <Networking>
+    <Mode>bridge</Mode>
+    <Publish>
+      <Port>
+        <HostPort>8434</HostPort>
+        <ContainerPort>8434</ContainerPort>
+        <Protocol>tcp</Protocol>
+      </Port>
+    </Publish>
+  </Networking>
+  <Data>
+    <Volume>
+      <HostDir>/mnt/user/appdata/omnibank-local</HostDir>
+      <ContainerDir>/app/data</ContainerDir>
+      <Mode>rw</Mode>
+    </Volume>
+  </Data>
+  <Environment>
+    <Variable>
+      <Value/>
+      <Name>OMNIBANK_PASSWORD</Name>
+      <Mode/>
+    </Variable>
+    <Variable>
+      <Value>sqlite:///./data/omnibank.db</Value>
+      <Name>DATABASE_URL</Name>
+      <Mode/>
+    </Variable>
+    <Variable>
+      <Value>Europe/Paris</Value>
+      <Name>TZ</Name>
+      <Mode/>
+    </Variable>
+  </Environment>
+  <Labels/>
   <Config Name="WebUI Port" Target="8434" Default="8434" Mode="tcp" Description="Web UI access port (and API) / Port d'accès à l'interface web (et API)" Type="Port" Display="always" Required="true" Mask="false">8434</Config>
   <Config Name="Configuration and Data" Target="/app/data" Default="/mnt/user/appdata/omnibank-local" Mode="rw" Description="Storage for database and uploaded files / Stockage de la base de données et des fichiers" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/omnibank-local</Config>
   <Config Name="Password (optional)" Target="OMNIBANK_PASSWORD" Default="" Mode="" Description="Optional: set a password to protect your instance with Basic Auth. Leave empty for open access (default). / Optionnel : définissez un mot de passe pour protéger votre instance. Laissez vide pour un accès libre (par défaut)." Type="Variable" Display="always" Required="false" Mask="true"/>
