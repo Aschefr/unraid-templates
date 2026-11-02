@@ -59,4 +59,6 @@ Ce conteneur autonome ne contient PAS SearXNG. Pour utiliser la recherche de jaq
   <Labels/>
   <Config Name="WebUI Port" Target="41481" Default="41481" Mode="tcp" Description="Web UI access port (41481 = ALABI in leetspeak)." Type="Port" Display="always" Required="true" Mask="false">41481</Config>
   <Config Name="AppData Path" Target="/app/data" Default="/mnt/user/appdata/alanbix" Mode="rw" Description="Directory where the database and uploaded images will be stored (IMPORTANT to prevent data loss)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/alanbix</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID the app runs as (99 = nobody on Unraid). Since 1.37 the image no longer runs as root; on start it hands the AppData folder to this account." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID the app runs as (100 = users on Unraid)." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
 </Container>
