@@ -13,6 +13,7 @@
 Log-to-LLM Sentinel is an AI-powered log monitoring and analysis tool. It watches your logs and automatically uses local AI (Ollama) to detect, analyze, and alert you of anomalies in real-time.
 [i]Autopilot:[/i] give a rule its log source and the local AI sets up the rest, then keeps it up to date.
 [i]Sort my unread:[/i] back after a few days? The AI suggests which events can be marked as read, with a reason for each, and you validate.
+[i]More sources:[/i] besides log files and syslog, a rule can follow a container's logs (through the dockersocket app below), Home Assistant (with an access token), MQTT topics, or receive Loki and OpenTelemetry from a log shipper (Fluent Bit, Alloy, Vector).
 [i]Custom Log Volumes:[/i] If you want Sentinel to monitor specific logs not located in /var/log or /var/lib/docker, add a new Path in this template. Map your host directory to a container path (e.g. /custom-logs), and then add that path to the SENTINEL_BROWSE_ROOTS variable separated by a comma.
 [i]Diagnostics (optional):[/i] to let the chat AI check your containers itself (read-only), also install the dockersocket app (IBRACORP) and put both containers on a 'sentinel' network, with no published port. Steps in Sentinel: Configuration › Diagnostics.
 
@@ -20,6 +21,7 @@ Log-to-LLM Sentinel is an AI-powered log monitoring and analysis tool. It watche
 Log-to-LLM Sentinel est un outil de surveillance et d'analyse de journaux (logs) propulsé par l'IA. Il surveille vos logs et utilise automatiquement une IA locale (Ollama) pour détecter, analyser et vous alerter des anomalies en temps réel.
 [i]Pilote automatique :[/i] indiquez la source de logs d'une règle, l'IA locale règle le reste et le tient à jour.
 [i]Trier mes non lues :[/i] de retour après quelques jours ? L'IA propose les événements à marquer comme lus, avec une raison pour chacun, et vous validez.
+[i]Plus de sources :[/i] en plus des fichiers et du syslog, une règle peut suivre les logs d'un conteneur (via l'application dockersocket ci-dessous), Home Assistant (avec un jeton d'accès), des sujets MQTT, ou recevoir du Loki et de l'OpenTelemetry depuis un collecteur de logs (Fluent Bit, Alloy, Vector).
 [i]Volumes de logs personnalisés :[/i] Si vous souhaitez surveiller des logs spécifiques qui ne sont pas dans /var/log ou /var/lib/docker, ajoutez un nouveau "Path" dans ce template pointant vers votre dossier hôte, puis ajoutez ce chemin conteneur à la variable SENTINEL_BROWSE_ROOTS (séparé par une virgule).
 [i]Diagnostic (optionnel) :[/i] pour que l'IA du chat vérifie elle-même vos conteneurs (lecture seule), installez aussi l'application dockersocket (IBRACORP) et placez les deux conteneurs sur un réseau 'sentinel', sans publier de port. Marche à suivre dans Sentinel : Configuration › Diagnostic.
 
