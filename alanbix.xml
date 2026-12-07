@@ -27,9 +27,9 @@ Ce conteneur autonome ne contient PAS SearXNG. Pour utiliser la recherche de jaq
   <WebUI>http://[IP]:[PORT:41481]/</WebUI>
   <TemplateURL/>
   <Icon>https://raw.githubusercontent.com/Aschefr/Alanbix/master/frontend/static/favicon.png</Icon>
-  <Screenshot>https://raw.githubusercontent.com/Aschefr/Alanbix/master/screenshots/alanbix_dashboard.png</Screenshot>
-  <Screenshot>https://raw.githubusercontent.com/Aschefr/Alanbix/master/screenshots/alanbix_assistant_ia.png</Screenshot>
-  <Screenshot>https://raw.githubusercontent.com/Aschefr/Alanbix/master/screenshots/alanbix_administration_tournois.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Aschefr/Alanbix/master/screenshots/en/dashboard.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Aschefr/Alanbix/master/screenshots/en/ai_assistant.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Aschefr/Alanbix/master/screenshots/en/admin_tournaments.png</Screenshot>
   <ExtraParams/>
   <PostArgs/>
   <CPUset/>
@@ -68,4 +68,5 @@ Ce conteneur autonome ne contient PAS SearXNG. Pour utiliser la recherche de jaq
   <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID the app runs as (100 = users on Unraid)." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
   <Config Name="Discovery Port" Target="42424" Default="42424" Mode="udp" Description="UDP port the Alanbix mobile app uses to find this server on the LAN (since 1.48). Pair it with LAN IP below." Type="Port" Display="advanced" Required="false" Mask="false">42424</Config>
   <Config Name="LAN IP" Target="ALANBIX_LAN_IP" Default="" Mode="" Description="Address of this Unraid server on the LAN (e.g. 192.168.1.50), announced to the mobile app's server search. Inside Docker Alanbix only sees its internal 172.x address; leave empty if you do not use the mobile app's search." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Trusted Proxy IPs" Target="FORWARDED_ALLOW_IPS" Default="127.0.0.1" Mode="" Description="Behind a reverse proxy or a tunnel (Nginx Proxy Manager, Caddy, Cloudflare Tunnel…): the proxy's address or Docker network as Alanbix sees it (e.g. 192.168.1.10 or 172.16.0.0/12; comma-separated), so each player keeps their real IP. Administration -&gt; Diagnostic flags an untrusted proxy. Never use * if Alanbix can also be reached directly." Type="Variable" Display="advanced" Required="false" Mask="false">127.0.0.1</Config>
 </Container>

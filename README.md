@@ -7,8 +7,8 @@ This repository contains the Unraid Community Applications (CA) XML templates fo
 ## 🚀 Applications List
 
 ### 🎮 [Alanbix](https://github.com/Aschefr/Alanbix)
-* **Description (EN):** Platform to manage tournaments and interact with AIs. Features a rich interface with player management, game tracking, and integrated AI chat via Ollama. *(Note: The application interface is currently available in French only).*
-* **Description (FR):** Plateforme pour gérer des tournois et interagir avec des IA. Interface riche avec gestion des joueurs, des parties, et chat IA intégré via Ollama. *(Note : L'interface de l'application est uniquement disponible en français).*
+* **Description (EN):** Platform to manage tournaments and interact with AIs. Features a rich interface with player management, game tracking, and integrated AI chat via Ollama. *(Note: The application interface is multilingual: French, English, Spanish).*
+* **Description (FR):** Plateforme pour gérer des tournois et interagir avec des IA. Interface riche avec gestion des joueurs, des parties, et chat IA intégré via Ollama. *(Note : L'interface de l'application est multilingue : français, anglais, espagnol).*
 * **Unraid Template:** [alanbix.xml](https://github.com/Aschefr/unraid-templates/blob/master/alanbix.xml)
 
 ### 🏦 [OmniBank-Local](https://github.com/Aschefr/OmniBank-Local)
