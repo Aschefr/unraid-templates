@@ -11,10 +11,11 @@ This repository contains the Unraid Community Applications (CA) XML templates fo
 * **Description (FR):** Plateforme pour gérer des tournois et interagir avec des IA. Interface riche avec gestion des joueurs, des parties, et chat IA intégré via Ollama. *(Note : L'interface de l'application est multilingue : français, anglais, espagnol).*
 * **Unraid Template:** [alanbix.xml](https://github.com/Aschefr/unraid-templates/blob/master/alanbix.xml)
 
-### 🏦 [OmniBank-Local](https://github.com/Aschefr/OmniBank-Local)
-* **Description (EN):** Financial backend initially designed for desktop, adapted to run autonomously on Unraid via Docker.
-* **Description (FR):** Backend financier conçu initialement pour le desktop, adapté pour fonctionner en autonomie sur Unraid via Docker.
-* **Unraid Template:** [omnibank-local.xml](https://github.com/Aschefr/unraid-templates/blob/master/omnibank-local.xml)
+### 🏦 [Sesterix](https://github.com/Aschefr/Sesterix) (formerly OmniBank-Local)
+* **Description (EN):** Private, local-first personal finance app, also available for Windows and mobile, running autonomously on Unraid via Docker.
+* **Description (FR):** Application de finances personnelles privée et locale, aussi disponible sur Windows et mobile, qui fonctionne en autonomie sur Unraid via Docker.
+* **Unraid Template:** [sesterix.xml](https://github.com/Aschefr/unraid-templates/blob/master/sesterix.xml)
+* **Moving from OmniBank-Local / Vous venez d'OmniBank-Local:** edit your existing container and replace its Repository with `aschefr/sesterix:latest`; the data folder and port stay the same. / modifiez votre conteneur et remplacez son Repository par `aschefr/sesterix:latest` ; le dossier de données et le port ne changent pas. The old `omnibank-local.xml` template is deprecated; its image receives updates until the end of March 2027.
 
 ### 🛡️ [Log-to-LLM Sentinel](https://github.com/Aschefr/log-to-llm-sentinel)
 * **Description (EN):** AI-powered log monitoring and analysis tool. Watches logs and automatically uses local AI (Ollama) to detect, analyze, and alert you of anomalies in real-time.
@@ -32,6 +33,6 @@ These applications are provided **"as-is"**. They are personal projects in activ
 Since this repository is officially approved on the **Unraid Community Applications** store, you can simply:
 1. Open your Unraid web GUI.
 2. Go to the **Apps** tab.
-3. Search for **Alanbix**, **OmniBank**, or **Sentinel** (or filter by developer **Asch3**).
+3. Search for **Alanbix**, **Sesterix**, or **Sentinel** (or filter by developer **Asch3**).
 4. Click **Install**.
 

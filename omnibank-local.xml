@@ -9,7 +9,9 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/Aschefr/OmniBank-Local/issues</Support>
   <Project>https://github.com/Aschefr/OmniBank-Local</Project>
-  <Overview>[b]🇬🇧 English[/b]
+  <Overview>[b]⚠️ OmniBank-Local is now Sesterix.[/b] Install the Sesterix app, or simply edit this container and replace its Repository with aschefr/sesterix:latest (data folder and port unchanged). This image receives updates until the end of March 2027. / [b]OmniBank-Local devient Sesterix.[/b] Installez l'appli Sesterix, ou modifiez simplement ce conteneur en remplaçant son Repository par aschefr/sesterix:latest (dossier de données et port inchangés). Cette image reçoit les mises à jour jusqu'à fin mars 2027.
+
+[b]🇬🇧 English[/b]
 OmniBank-Local is a financial backend initially designed for desktop, but adapted to run autonomously on Unraid via Docker. Data is persistently stored in the mapped appdata folder.
 🔒 Optional: set OMNIBANK_PASSWORD to protect your instance with Basic Auth (recommended if accessible from other devices on your network).
 
@@ -18,6 +20,7 @@ OmniBank-Local est un backend financier conçu initialement pour le desktop, mai
 🔒 Optionnel : définissez OMNIBANK_PASSWORD pour protéger votre instance par mot de passe (recommandé si accessible depuis d'autres appareils sur votre réseau).
 
 [b]⚠️ DISCLAIMER:[/b] This application is provided "as-is". It is a personal project in active development and "100% vibe coded" for my own needs. Use at your own risk. / Cette application est fournie "telle quelle". C'est un projet personnel en développement actif, "100% vibe coded" pour mes propres besoins. À utiliser à vos risques et périls.</Overview>
+  <Deprecated>true</Deprecated>
   <Category>Productivity: Tools:Utilities Network:Web</Category>
   <WebUI>http://[IP]:[PORT:8434]</WebUI>
   <TemplateURL/>

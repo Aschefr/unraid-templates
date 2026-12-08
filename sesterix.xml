@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Sesterix</Name>
+  <Repository>aschefr/sesterix:latest</Repository>
+  <Registry>https://hub.docker.com/r/aschefr/sesterix</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Aschefr/Sesterix/issues</Support>
+  <Project>https://github.com/Aschefr/Sesterix</Project>
+  <Overview>[b]🇬🇧 English[/b]
+Moving from OmniBank-Local: the simplest way is to edit your existing container and replace its Repository with aschefr/sesterix:latest. Your data folder and port stay the same.
+Sesterix (formerly OmniBank-Local) is a private, local-first personal finance app, also available for Windows and mobile, that runs autonomously on Unraid via Docker. Data is persistently stored in the mapped appdata folder.
+🔒 Optional: set OMNIBANK_PASSWORD to protect your instance with Basic Auth (recommended if accessible from other devices on your network).
+
+[b]🇫🇷 Français[/b]
+Vous venez d'OmniBank-Local : le plus simple est de modifier votre conteneur existant et de remplacer son Repository par aschefr/sesterix:latest. Le dossier de données et le port restent les mêmes.
+Sesterix (anciennement OmniBank-Local) est une application de finances personnelles privée et locale, aussi disponible sur Windows et mobile, qui fonctionne en autonomie sur Unraid via Docker. Les données sont stockées de façon persistante dans le dossier appdata mappé.
+🔒 Optionnel : définissez OMNIBANK_PASSWORD pour protéger votre instance par mot de passe (recommandé si accessible depuis d'autres appareils sur votre réseau).
+
+[b]⚠️ DISCLAIMER:[/b] This application is provided "as-is". It is a personal project in active development and "100% vibe coded" for my own needs. Use at your own risk. / Cette application est fournie "telle quelle". C'est un projet personnel en développement actif, "100% vibe coded" pour mes propres besoins. À utiliser à vos risques et périls.</Overview>
+  <Category>Productivity: Tools:Utilities Network:Web</Category>
+  <WebUI>http://[IP]:[PORT:8434]</WebUI>
+  <TemplateURL/>
+  <Icon>https://raw.githubusercontent.com/Aschefr/Sesterix/main/src-tauri/icons/128x128.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/Aschefr/Sesterix/main/screenshots/01_cockpit.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Aschefr/Sesterix/main/screenshots/02_dashboard.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Aschefr/Sesterix/main/screenshots/04_synth%C3%A8se.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Aschefr/Sesterix/main/screenshots/07_chat_ia.png</Screenshot>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Networking>
+    <Mode>bridge</Mode>
+    <Publish>
+      <Port>
+        <HostPort>8434</HostPort>
+        <ContainerPort>8434</ContainerPort>
+        <Protocol>tcp</Protocol>
+      </Port>
+    </Publish>
+  </Networking>
+  <Data>
+    <Volume>
+      <HostDir>/mnt/user/appdata/sesterix</HostDir>
+      <ContainerDir>/app/data</ContainerDir>
+      <Mode>rw</Mode>
+    </Volume>
+  </Data>
+  <Environment>
+    <Variable>
+      <Value/>
+      <Name>OMNIBANK_PASSWORD</Name>
+      <Mode/>
+    </Variable>
+    <Variable>
+      <Value>sqlite:///./data/omnibank.db</Value>
+      <Name>DATABASE_URL</Name>
+      <Mode/>
+    </Variable>
+    <Variable>
+      <Value>Europe/Paris</Value>
+      <Name>TZ</Name>
+      <Mode/>
+    </Variable>
+  </Environment>
+  <Labels/>
+  <Config Name="WebUI Port" Target="8434" Default="8434" Mode="tcp" Description="Web UI access port (and API) / Port d'accès à l'interface web (et API)" Type="Port" Display="always" Required="true" Mask="false">8434</Config>
+  <Config Name="Configuration and Data" Target="/app/data" Default="/mnt/user/appdata/sesterix" Mode="rw" Description="Storage for database and uploaded files. Moving from OmniBank-Local? Set this to your existing folder (usually /mnt/user/appdata/omnibank-local) to keep your data. / Stockage de la base de données et des fichiers. Vous venez d'OmniBank-Local ? Indiquez votre dossier existant (en général /mnt/user/appdata/omnibank-local) pour garder vos données." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/sesterix</Config>
+  <Config Name="Password (optional)" Target="OMNIBANK_PASSWORD" Default="" Mode="" Description="Optional: set a password to protect your instance with Basic Auth. Leave empty for open access (default). / Optionnel : définissez un mot de passe pour protéger votre instance. Laissez vide pour un accès libre (par défaut)." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="DATABASE_URL" Target="DATABASE_URL" Default="sqlite:///./data/omnibank.db" Mode="" Description="Internal database configuration (Do not modify)" Type="Variable" Display="advanced" Required="true" Mask="false">sqlite:///./data/omnibank.db</Config>
+  <Config Name="Timezone" Target="TZ" Default="Europe/Paris" Mode="" Description="Container timezone" Type="Variable" Display="advanced" Required="true" Mask="false">Europe/Paris</Config>
+</Container>
