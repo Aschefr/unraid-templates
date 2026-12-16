@@ -1,0 +1,110 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>LogWatchix</Name>
+  <Repository>aschefr/logwatchix:latest</Repository>
+  <Registry>https://hub.docker.com/r/aschefr/logwatchix</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Aschefr/LogWatchix/issues</Support>
+  <Project>https://github.com/Aschefr/LogWatchix</Project>
+  <Overview>[b]🇬🇧 English[/b]
+Moving from Log-to-LLM Sentinel: the simplest way is to edit your existing container and replace its Repository with aschefr/logwatchix:latest. Your data folder, ports and settings stay the same.
+LogWatchix (formerly Log-to-LLM Sentinel) is an AI-powered log monitoring and analysis tool. It watches your logs and automatically uses local AI (Ollama) to detect, analyze, and alert you of anomalies in real-time.
+[i]Autopilot:[/i] give a rule its log source and the local AI sets up the rest, then keeps it up to date.
+[i]Sort my unread:[/i] back after a few days? The AI suggests which events can be marked as read, with a reason for each, and you validate.
+[i]More sources:[/i] besides log files and syslog, a rule can follow a container's logs (through the dockersocket app below), Home Assistant (with an access token), MQTT topics, or receive Loki and OpenTelemetry from a log shipper (Fluent Bit, Alloy, Vector).
+[i]Custom Log Volumes:[/i] If you want LogWatchix to monitor specific logs not located in /var/log or /var/lib/docker, add a new Path in this template. Map your host directory to a container path (e.g. /custom-logs), and then add that path to the SENTINEL_BROWSE_ROOTS variable separated by a comma.
+[i]Diagnostics (optional):[/i] to let the chat AI check your containers itself (read-only), also install the dockersocket app (IBRACORP) and put both containers on a 'sentinel' network, with no published port. Steps in LogWatchix: Configuration › Diagnostics.
+
+[b]🇫🇷 Français[/b]
+Vous venez de Log-to-LLM Sentinel : le plus simple est de modifier votre conteneur existant et de remplacer son Repository par aschefr/logwatchix:latest. Le dossier de données, les ports et les réglages restent les mêmes.
+LogWatchix (anciennement Log-to-LLM Sentinel) est un outil de surveillance et d'analyse de journaux (logs) propulsé par l'IA. Il surveille vos logs et utilise automatiquement une IA locale (Ollama) pour détecter, analyser et vous alerter des anomalies en temps réel.
+[i]Pilote automatique :[/i] indiquez la source de logs d'une règle, l'IA locale règle le reste et le tient à jour.
+[i]Trier mes non lues :[/i] de retour après quelques jours ? L'IA propose les événements à marquer comme lus, avec une raison pour chacun, et vous validez.
+[i]Plus de sources :[/i] en plus des fichiers et du syslog, une règle peut suivre les logs d'un conteneur (via l'application dockersocket ci-dessous), Home Assistant (avec un jeton d'accès), des sujets MQTT, ou recevoir du Loki et de l'OpenTelemetry depuis un collecteur de logs (Fluent Bit, Alloy, Vector).
+[i]Volumes de logs personnalisés :[/i] Si vous souhaitez surveiller des logs spécifiques qui ne sont pas dans /var/log ou /var/lib/docker, ajoutez un nouveau "Path" dans ce template pointant vers votre dossier hôte, puis ajoutez ce chemin conteneur à la variable SENTINEL_BROWSE_ROOTS (séparé par une virgule).
+[i]Diagnostic (optionnel) :[/i] pour que l'IA du chat vérifie elle-même vos conteneurs (lecture seule), installez aussi l'application dockersocket (IBRACORP) et placez les deux conteneurs sur un réseau 'sentinel', sans publier de port. Marche à suivre dans LogWatchix : Configuration › Diagnostic.
+
+[b]⚠️ DISCLAIMER:[/b] This application is provided "as-is". It is a personal project in active development and "100% vibe coded" for my own needs. Use at your own risk. / Cette application est fournie "telle quelle". C'est un projet personnel en développement actif, "100% vibe coded" pour mes propres besoins. À utiliser à vos risques et périls.</Overview>
+  <Category>Security: Tools:System Network:Web</Category>
+  <WebUI>http://[IP]:[PORT:10911]/</WebUI>
+  <TemplateURL/>
+  <Icon>https://raw.githubusercontent.com/Aschefr/LogWatchix/main/brand/logwatchix-1024.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/Aschefr/LogWatchix/main/screenshots/log-to-llm-sentinel_dashboard.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Aschefr/LogWatchix/main/screenshots/log-to-llm-sentinel_rule.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Aschefr/LogWatchix/main/screenshots/log-to-llm-sentinel_triage.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Aschefr/LogWatchix/main/screenshots/log-to-llm-sentinel_chat.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Aschefr/LogWatchix/main/screenshots/log-to-llm-sentinel_meta_analysis.png</Screenshot>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled></DateInstalled>
+  <DonateText/>
+  <DonateLink/>
+  <Description>AI-powered Log Monitoring</Description>
+  <Networking>
+    <Mode>bridge</Mode>
+    <Publish>
+      <Port>
+        <HostPort>10911</HostPort>
+        <ContainerPort>10911</ContainerPort>
+        <Protocol>tcp</Protocol>
+      </Port>
+      <Port>
+        <HostPort>10514</HostPort>
+        <ContainerPort>514</ContainerPort>
+        <Protocol>udp</Protocol>
+      </Port>
+    </Publish>
+  </Networking>
+  <Data>
+    <Volume>
+      <HostDir>/mnt/user/appdata/logwatchix/data</HostDir>
+      <ContainerDir>/app/data</ContainerDir>
+      <Mode>rw</Mode>
+    </Volume>
+    <Volume>
+      <HostDir>/mnt/user/appdata/logwatchix/logs</HostDir>
+      <ContainerDir>/logs</ContainerDir>
+      <Mode>rw</Mode>
+    </Volume>
+    <Volume>
+      <HostDir>/var/lib/docker/containers</HostDir>
+      <ContainerDir>/docker-logs</ContainerDir>
+      <Mode>ro</Mode>
+    </Volume>
+    <Volume>
+      <HostDir>/var/log</HostDir>
+      <ContainerDir>/system-logs</ContainerDir>
+      <Mode>ro</Mode>
+    </Volume>
+  </Data>
+  <Environment>
+    <Variable>
+      <Value>1</Value>
+      <Name>PYTHONUNBUFFERED</Name>
+      <Mode/>
+    </Variable>
+    <Variable>
+      <Value>/logs,/app/data,/docker-logs,/system-logs</Value>
+      <Name>SENTINEL_BROWSE_ROOTS</Name>
+      <Mode/>
+    </Variable>
+    <Variable>
+      <Value></Value>
+      <Name>SENTINEL_HOST_IP</Name>
+      <Mode/>
+    </Variable>
+  </Environment>
+  <Labels/>
+  <Config Name="WebUI Port" Target="10911" Default="10911" Mode="tcp" Description="Web interface port" Type="Port" Display="always" Required="true" Mask="false">10911</Config>
+  <Config Name="Syslog Port" Target="514" Default="10514" Mode="udp" Description="UDP Syslog receiver port" Type="Port" Display="always" Required="false" Mask="false">10514</Config>
+  <Config Name="App Data" Target="/app/data" Default="/mnt/user/appdata/logwatchix/data" Mode="rw" Description="Database and application settings. Moving from Log-to-LLM Sentinel: keep /mnt/user/appdata/log-to-llm-sentinel/data" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/logwatchix/data</Config>
+  <Config Name="Shared Logs" Target="/logs" Default="/mnt/user/appdata/logwatchix/logs" Mode="rw" Description="Shared logs folder for temp files. Moving from Log-to-LLM Sentinel: keep /mnt/user/appdata/log-to-llm-sentinel/logs" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/logwatchix/logs</Config>
+  <Config Name="Docker Logs" Target="/docker-logs" Default="/var/lib/docker/containers" Mode="ro" Description="Read-only access to Unraid Docker logs" Type="Path" Display="always" Required="true" Mask="false">/var/lib/docker/containers</Config>
+  <Config Name="System Logs" Target="/system-logs" Default="/var/log" Mode="ro" Description="Read-only access to Unraid system logs" Type="Path" Display="always" Required="true" Mask="false">/var/log</Config>
+  <Config Name="Browse Roots" Target="SENTINEL_BROWSE_ROOTS" Default="/logs,/app/data,/docker-logs,/system-logs" Mode="" Description="Directories the UI file browser is allowed to explore" Type="Variable" Display="always" Required="true" Mask="false">/logs,/app/data,/docker-logs,/system-logs</Config>
+  <Config Name="Host IP" Target="SENTINEL_HOST_IP" Default="" Mode="" Description="Host IP for the Syslog relay / UI display (optional)" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>
