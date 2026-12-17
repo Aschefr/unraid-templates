@@ -9,7 +9,9 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/aschefr/log-to-llm-sentinel/issues</Support>
   <Project>https://github.com/aschefr/log-to-llm-sentinel</Project>
-  <Overview>[b]🇬🇧 English[/b]
+  <Overview>[b]⚠️ Log-to-LLM Sentinel is now LogWatchix.[/b] Install the LogWatchix app, or simply edit this container and replace its Repository with aschefr/logwatchix:latest (data folder, ports and settings unchanged). This image receives updates until the end of March 2027. / [b]Log-to-LLM Sentinel devient LogWatchix.[/b] Installez l'appli LogWatchix, ou modifiez simplement ce conteneur en remplaçant son Repository par aschefr/logwatchix:latest (dossier de données, ports et réglages inchangés). Cette image reçoit les mises à jour jusqu'à fin mars 2027.
+
+[b]🇬🇧 English[/b]
 Log-to-LLM Sentinel is an AI-powered log monitoring and analysis tool. It watches your logs and automatically uses local AI (Ollama) to detect, analyze, and alert you of anomalies in real-time.
 [i]Autopilot:[/i] give a rule its log source and the local AI sets up the rest, then keeps it up to date.
 [i]Sort my unread:[/i] back after a few days? The AI suggests which events can be marked as read, with a reason for each, and you validate.
@@ -26,6 +28,7 @@ Log-to-LLM Sentinel est un outil de surveillance et d'analyse de journaux (logs)
 [i]Diagnostic (optionnel) :[/i] pour que l'IA du chat vérifie elle-même vos conteneurs (lecture seule), installez aussi l'application dockersocket (IBRACORP) et placez les deux conteneurs sur un réseau 'sentinel', sans publier de port. Marche à suivre dans Sentinel : Configuration › Diagnostic.
 
 [b]⚠️ DISCLAIMER:[/b] This application is provided "as-is". It is a personal project in active development and "100% vibe coded" for my own needs. Use at your own risk. / Cette application est fournie "telle quelle". C'est un projet personnel en développement actif, "100% vibe coded" pour mes propres besoins. À utiliser à vos risques et périls.</Overview>
+  <Deprecated>true</Deprecated>
   <Category>Security: Tools:System Network:Web</Category>
   <WebUI>http://[IP]:[PORT:10911]/</WebUI>
   <TemplateURL/>
