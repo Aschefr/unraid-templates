@@ -7,8 +7,8 @@
   <MyIP/>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/Aschefr/log-to-llm-sentinel/issues</Support>
-  <Project>https://github.com/Aschefr/log-to-llm-sentinel</Project>
+  <Support>https://github.com/Aschefr/LogWatchix/issues</Support>
+  <Project>https://github.com/Aschefr/LogWatchix</Project>
   <Overview>[b]🇬🇧 English[/b]
 Moving from Log-to-LLM Sentinel: the simplest way is to edit your existing container and replace its Repository with aschefr/logwatchix:latest. Your data folder, ports and settings stay the same.
 LogWatchix (formerly Log-to-LLM Sentinel) is an AI-powered log monitoring and analysis tool. It watches your logs and automatically uses local AI (Ollama) to detect, analyze, and alert you of anomalies in real-time.
@@ -31,12 +31,12 @@ LogWatchix (anciennement Log-to-LLM Sentinel) est un outil de surveillance et d'
   <Category>Security: Tools:System Network:Web</Category>
   <WebUI>http://[IP]:[PORT:10911]/</WebUI>
   <TemplateURL/>
-  <Icon>https://raw.githubusercontent.com/Aschefr/log-to-llm-sentinel/main/brand/logwatchix-1024.png</Icon>
-  <Screenshot>https://raw.githubusercontent.com/Aschefr/log-to-llm-sentinel/main/screenshots/log-to-llm-sentinel_dashboard.png</Screenshot>
-  <Screenshot>https://raw.githubusercontent.com/Aschefr/log-to-llm-sentinel/main/screenshots/log-to-llm-sentinel_rule.png</Screenshot>
-  <Screenshot>https://raw.githubusercontent.com/Aschefr/log-to-llm-sentinel/main/screenshots/log-to-llm-sentinel_triage.png</Screenshot>
-  <Screenshot>https://raw.githubusercontent.com/Aschefr/log-to-llm-sentinel/main/screenshots/log-to-llm-sentinel_chat.png</Screenshot>
-  <Screenshot>https://raw.githubusercontent.com/Aschefr/log-to-llm-sentinel/main/screenshots/log-to-llm-sentinel_meta_analysis.png</Screenshot>
+  <Icon>https://raw.githubusercontent.com/Aschefr/LogWatchix/main/brand/logwatchix-1024.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/Aschefr/LogWatchix/main/screenshots/log-to-llm-sentinel_dashboard.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Aschefr/LogWatchix/main/screenshots/log-to-llm-sentinel_rule.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Aschefr/LogWatchix/main/screenshots/log-to-llm-sentinel_triage.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Aschefr/LogWatchix/main/screenshots/log-to-llm-sentinel_chat.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Aschefr/LogWatchix/main/screenshots/log-to-llm-sentinel_meta_analysis.png</Screenshot>
   <ExtraParams/>
   <PostArgs/>
   <CPUset/>
